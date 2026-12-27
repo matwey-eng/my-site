@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+                    url('https://avatars.mds.yandex.net/i?id=a026a7e4af79048f7969a63eb474218e_l-15408539-images-thumbs&n=13');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Шапка */
+.navbar {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  min-height: 60px;
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-logo:hover {
+  color: #38bdf8;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #38bdf8;
+}
+
+/* Основной контейнер */
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.header {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Вертикальный список достопримечательностей */
+.sights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.sight-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.sight-card:nth-child(1) { animation-delay: 0.1s; }
+.sight-card:nth-child(2) { animation-delay: 0.2s; }
+.sight-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Эффект выпирания карточки при наведении */
+.sight-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38);
+}
+
+.sight-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+.sight-content {
+  padding: 28px 32px;
+  color: #222222;
+}
+
+.sight-content h2 {
+  font-size: 1.8rem;
+  color: #1a365d;
+  margin-bottom: 14px;
+}
+
+.sight-number {
+  color: #0284c7;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.sight-content p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+/* Адаптация под мобильные экраны */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  .sight-image {
+    height: 250px;
+  }
+  .sight-content {
+    padding: 20px;
+  }
+  .sight-content h2 {
+    font-size: 1.45rem;
+  }
+}
+
+/* Подвал */
+.footer {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.85);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.95rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #38bdf8;
+}

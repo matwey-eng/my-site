@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #1e293b;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Шапка (единая для всего сайта) */
+.navbar {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  min-height: 60px;
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-logo:hover {
+  color: #38bdf8;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #38bdf8;
+}
+
+/* Основной контейнер */
+.container {
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 35px 20px 60px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #0284c7;
+  text-decoration: none;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+  background: #e0f2fe;
+  transform: translateX(-4px);
+}
+
+/* Заголовок курорта */
+.resort-header {
+  text-align: center;
+  margin-bottom: 42px;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.country-tag {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.resort-header h1 {
+  font-size: 2.7rem;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.daily-price-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+}
+
+.price-main {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.price-note {
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+
+/* Секции */
+.section-block {
+  margin-bottom: 48px;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  color: #0f172a;
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Сетка "Чем заняться" (3 колонки по 2 ряда = 6 штук) */
+.grid-activities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Сетка "Особенности курорта" (2 колонки по 2 ряда = 4 штуки) */
+.grid-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Карточка с картинкой и подписью снизу */
+.item-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+}
+
+.item-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.grid-features .item-media {
+  height: 250px;
+}
+
+.item-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.item-card:hover .item-media img {
+  transform: scale(1.06);
+}
+
+.item-caption {
+  padding: 16px 18px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  background: #ffffff;
+}
+
+/* Блок описания (2 предложения) */
+.description-box {
+  background: #f8fafc;
+  border-left: 5px solid #0284c7;
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-bottom: 48px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  animation: fadeInUp 0.75s ease-out forwards;
+}
+
+.description-box p {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: #334155;
+}
+
+/* Адаптация под планшеты и телефоны */
+@media (max-width: 850px) {
+  .grid-activities {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .resort-header h1 {
+    font-size: 2rem;
+  }
+  .grid-activities,
+  .grid-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Подвал (единый для всего сайта) */
+.footer {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.92);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.95rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #38bdf8;
+}
